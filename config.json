@@ -1,17 +1,21 @@
 {
-  "ram_threshold_percent": 78.0,
-  "min_trim_mb": 40,
+  "first_run_completed": false,
+  "profile": "minimal",
+  "ram_threshold_percent": 82.0,
+  "min_trim_mb": 50,
   "poll_interval_seconds": 15.0,
   "blacklist_processes": [
     "Steam.exe",
     "steamwebhelper.exe",
-    "OneDrive.exe"
+    "EpicGamesLauncher.exe"
   ],
   "blacklist_cmdline_tokens": [],
   "protected_processes": [
     "explorer.exe",
     "dwm.exe",
     "chrome.exe",
+    "msedge.exe",
+    "firefox.exe",
     "python.exe",
     "pythonw.exe",
     "RamGuard.exe"

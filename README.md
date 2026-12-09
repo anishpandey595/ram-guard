@@ -1,81 +1,35 @@
 # RamGuard
 
-A lightweight, configurable Windows background RAM and process watchdog for low-memory laptops. Compiled into a silent, windowless standalone executable (`RamGuard.exe`), it prevents background bloat and memory thrashing without slowing down active work.
+A lightweight, 100% offline Windows GUI & System Tray RAM watchdog for low-memory laptops. No login, zero telemetry, and built-in protection for Windows system processes.
 
-## Features
+## Download (Windows)
 
-- **Low-Overhead Polling**: Checks system memory and running processes on a configurable interval (default `15s`) with minimal CPU usage and single-instance Win32 mutex enforcement.
-- **Configurable Auto-Kill Blacklist**: Terminates unwanted background processes by executable name or command-line token if they respawn.
-- **RAM Threshold Guard**: When overall system RAM usage exceeds the configured threshold (default `78%`), trims idle working-set memory from non-protected background processes via the Windows `EmptyWorkingSet` API (`psapi.dll`) and logs timestamped cleanup stats (`ram_guard.log`).
-- **Silent Windowless Execution**: Runs completely in the background with no console window when built with PyInstaller `--noconsole`.
+Download the latest standalone release from [GitHub Releases](../../releases/latest):
 
-## Safety Guards
+1. Extract `RamGuard-v1.0.0-Windows.zip` into a folder of your choice.
+2. Run `RamGuard.exe`.
+   > **Note on Windows SmartScreen:** Because this is an unsigned open-source `.exe`, Windows Defender SmartScreen may show *"Windows protected your PC"*. Click **More info** -> **Run anyway** to launch.
+3. On first launch, choose your profile in the **Setup Wizard** and click **Save & Activate**.
 
-RamGuard protects critical Windows processes and user-configured applications from both termination and working-set trimming:
+## 3-Mode First-Run Setup Wizard
 
-- **Built-in Core System Protection**: `System`, `Registry`, `smss.exe`, `csrss.exe`, `wininit.exe`, `services.exe`, `lsass.exe`, `svchost.exe`, `winlogon.exe`, `dwm.exe`, `explorer.exe`, `audiodg.exe`, `fontdrvhost.exe`, `sihost.exe`, `taskhostw.exe`, `ctfmon.exe`, and `RamGuard.exe`.
-- **User-Protected Lists**: Any process name in `protected_processes` or command-line match in `protected_cmdline_tokens` always takes precedence over blacklist rules.
+- **Mode 1 — Minimal / Safe Mode (`82%` threshold):** Stops heavy idle game launchers (`Steam.exe`, `steamwebhelper.exe`, `EpicGamesLauncher.exe`) while protecting browsers, office suites, and Windows system processes.
+- **Mode 2 — AI & Dev Mode (`75%` threshold):** Strictly protects AI & developer tools (`Antigravity.exe`, `agy.exe`, `Claude.exe`, `Code.exe`, `Cursor.exe`, `ollama.exe`, `python.exe`, `WindowsTerminal.exe`, `chrome.exe`, `msedge.exe`) while blocking background launchers and sync bloat.
+- **Mode 3 — Fully Custom Mode:** Interactive checklist of common apps to block or protect, add/remove custom `.exe` rules, and custom RAM threshold % and poll interval.
 
-## Configuration (`config.json` & `config.local.json`)
+## Offline Local Configuration
 
-RamGuard automatically searches for `config.json` in the running executable/script directory and its parent directory, then merges `config.local.json` (git-ignored) if present so you can keep personal rules private.
+- Your chosen profile is saved **locally** to `config.json` on your device (`"first_run_completed": true`)—nothing is ever sent over the network.
+- You can optionally create a `config.local.json` file alongside `config.json` (ignored by git) to layer private rules on top of the defaults.
+- **System Tray Controls:** Minimize to the System Tray at any time, or launch with `--minimized` (used automatically when *"Start automatically with Windows"* is enabled). Right-click the tray icon for **Open RamGuard**, **Clean RAM Now**, **Pause / Resume**, and **Exit**.
 
-Example `config.json`:
-
-```json
-{
-  "ram_threshold_percent": 78.0,
-  "min_trim_mb": 40,
-  "poll_interval_seconds": 15.0,
-  "blacklist_processes": [
-    "Steam.exe",
-    "steamwebhelper.exe",
-    "OneDrive.exe"
-  ],
-  "blacklist_cmdline_tokens": [],
-  "protected_processes": [
-    "explorer.exe",
-    "dwm.exe",
-    "chrome.exe",
-    "python.exe",
-    "pythonw.exe",
-    "RamGuard.exe"
-  ],
-  "protected_cmdline_tokens": []
-}
-```
-
-### CLI Overrides
-
-```powershell
-python ram_guard.py --once
-python ram_guard.py --ram-threshold 80 --interval 20
-```
-
-## Build Standalone `.exe`
+## Build from Source
 
 Requires Python 3.10+ on Windows:
 
 ```powershell
-python -m pip install -r requirements.txt
-python -m pip install pyinstaller
+python -m pip install -r requirements.txt pyinstaller
 python -m PyInstaller --onefile --noconsole --name RamGuard ram_guard.py
 ```
 
-Copy `config.json` (and optional `config.local.json`) into `dist/` alongside `RamGuard.exe`, or keep them in the parent project directory.
-
-## Manage Background Execution
-
-```powershell
-# Launch silently
-Start-Process .\dist\RamGuard.exe -WindowStyle Hidden
-
-# Stop running instance
-Stop-Process -Name RamGuard -Force
-
-# Add to Windows Startup (Current User)
-Set-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -Name "RamGuard" -Value "`"$PWD\dist\RamGuard.exe`""
-
-# Remove from Windows Startup
-Remove-ItemProperty -Path "HKCU:\Software\Microsoft\Windows\CurrentVersion\Run" -Name "RamGuard"
-```
+Copy `config.json` into `dist/` alongside `RamGuard.exe`, or keep it in the parent directory.

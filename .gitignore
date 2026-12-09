@@ -1,7 +1,8 @@
-# PyInstaller build artifacts
+# PyInstaller build artifacts & releases
 build/
 dist/
 *.spec
+*.zip
 
 # Python cache & environments
 __pycache__/
