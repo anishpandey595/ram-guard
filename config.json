@@ -1,0 +1,20 @@
+{
+  "ram_threshold_percent": 78.0,
+  "min_trim_mb": 40,
+  "poll_interval_seconds": 15.0,
+  "blacklist_processes": [
+    "Steam.exe",
+    "steamwebhelper.exe",
+    "OneDrive.exe"
+  ],
+  "blacklist_cmdline_tokens": [],
+  "protected_processes": [
+    "explorer.exe",
+    "dwm.exe",
+    "chrome.exe",
+    "python.exe",
+    "pythonw.exe",
+    "RamGuard.exe"
+  ],
+  "protected_cmdline_tokens": []
+}

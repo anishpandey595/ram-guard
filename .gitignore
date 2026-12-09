@@ -1,0 +1,14 @@
+# PyInstaller build artifacts
+build/
+dist/
+*.spec
+
+# Python cache & environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime logs & local overrides
+*.log
+config.local.json
