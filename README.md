@@ -1,15 +1,19 @@
-# RAM Guard
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg" />
+  <img alt="RAM Guard" src="./assets/header-light.svg" width="100%" />
+</picture>
 
-An offline Windows GUI and system-tray memory watchdog for low-memory laptops — no account, no telemetry, and built-in protection for critical Windows system processes.
+An offline Windows GUI and system-tray RAM watchdog built for low-memory laptops. No login, zero telemetry, and strict protection for Windows system processes and your active dev tools.
 
-## What It Actually Solves
+## What It Does
 
-- **3-mode first-run setup wizard** — Choose *Minimal / Safe* (`82%`), *AI & Dev* (`75%`, protects editors, browsers, and dev tools), or *Fully Custom* per-executable block/protect lists.
-- **Local config & tray controls** — Stores settings locally in `config.json` (with git-ignored `config.local.json` overrides) and supports `--minimized` startup with one-click *Clean RAM Now* and *Pause / Resume*.
+- **3-Mode First-Run Setup Wizard** — Pick *Minimal / Safe* (`82%` threshold, trims idle game launchers), *AI & Dev* (`75%`, protects editors, terminals, browsers, and local AI runtimes), or *Fully Custom* per-executable rules.
+- **Local Config Only** — Saves preferences in `config.json` (with git-ignored `config.local.json` overrides) and supports `--minimized` startup with tray actions for *Clean RAM Now* and *Pause / Resume*.
 
-## Run or Build from Source
+## Quickstart
 
-Requires Python 3.10+ on Windows:
+Download `RamGuard-v1.0.0-Windows.zip` from [GitHub Releases](../../releases/latest), or run/build from source on Python 3.10+:
 
 ```powershell
 git clone https://github.com/anishpandey595/ram-guard.git
@@ -17,21 +21,28 @@ cd ram-guard
 
 python -m pip install -r requirements.txt
 python ram_guard.py
+```
 
-# Optional standalone executable
+Optional standalone binary:
+
+```powershell
 python -m pip install pyinstaller
 python -m PyInstaller --onefile --noconsole --name RamGuard ram_guard.py
 ```
 
-Copy `config.json` alongside `dist\RamGuard.exe` if running the packaged binary. Prebuilt releases live under [GitHub Releases](../../releases/latest).
+## Tradeoffs & Current Limits
+
+- **Windows-only** (`Win32` tray integration and Windows `.exe` process names).
+- **Unsigned standalone build:** Windows SmartScreen may prompt once on the prebuilt `.exe`; running `python ram_guard.py` avoids SmartScreen completely.
 
 ---
 
 <p align="center">
-  <sub>Part of <a href="https://github.com/anishpandey595">Anish Kumar Pandey's</a> workshop · Also see:
+  <sub>Built by <a href="https://github.com/anishpandey595">Anish Kumar Pandey</a> ·
   <a href="https://github.com/anishpandey595/jimmy-website-chatbot">AskJimmy</a> ·
-  <a href="https://github.com/anishpandey595/expenseflow-slm-finetune">ExpenseFlow SLM</a> ·
+  <a href="https://github.com/anishpandey595/mia-desktop">Mia Desktop</a> ·
   <a href="https://github.com/anishpandey595/hybrid-abstention-rag">Hybrid Abstention RAG</a> ·
+  <a href="https://github.com/anishpandey595/expenseflow-slm-finetune">ExpenseFlow SLM</a> ·
   <a href="https://github.com/anishpandey595/career-autopilot-jobscraper">Career Autopilot</a> ·
   <a href="https://github.com/anishpandey595/quick-shot">QuickShot</a></sub>
 </p>
